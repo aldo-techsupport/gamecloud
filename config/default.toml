@@ -1,0 +1,79 @@
+# CloudPlay - Default Configuration
+# LAN-optimized settings for local network usage
+
+# ── Network Settings ─────────────────────────────────────────
+[network]
+# "auto" = auto-discover other CloudPlay instances on LAN
+# Or set specific IP: "192.168.1.100"
+rendezvous_server = "auto"
+relay_server = "auto"
+
+# NAT traversal (for LAN, this is usually not needed)
+# Options: unknown, symmetric, asymmetric, direct
+nat_type = "unknown"
+
+# Custom port (default: 21116-21119)
+# Uncomment to use custom ports
+# rendezvous_port = 21116
+# relay_port = 21117
+
+# ── Video Settings ───────────────────────────────────────────
+[video]
+# Preferred codec: h264, h265, vp8, vp9
+# h264 is most compatible, h265 is better quality at lower bandwidth
+codec_preferred = "h264"
+
+# Quality: 1-100 (higher = better quality, more bandwidth)
+quality = 80
+
+# FPS cap (0 = uncapped, 60 = smooth gaming)
+fps_cap = 60
+
+# Hardware encoding (GPU acceleration)
+# Options: auto, nvidia, amd, intel, software
+hw_encoder = "auto"
+
+# ── Audio Settings ───────────────────────────────────────────
+[audio]
+enable_audio = true
+# Sample rate: 44100 or 48000
+sample_rate = 48000
+# Channels: 1 (mono) or 2 (stereo)
+channels = 2
+
+# ── Input Settings ───────────────────────────────────────────
+[input]
+enable_keyboard = true
+enable_mouse = true
+enable_gamepad = true
+enable_clipboard = true
+
+# Mouse acceleration (true = use system setting)
+mouse_acceleration = false
+
+# ── Security Settings ────────────────────────────────────────
+[security]
+# Always encrypt connections (recommended)
+encryption = true
+
+# Password protection for incoming connections
+# Set a password to require authentication
+# password = ""
+
+# Auto-accept connections from known devices
+auto_accept_known = false
+
+# ── Display Settings ─────────────────────────────────────────
+[display]
+# Show cursor on remote screen
+show_remote_cursor = true
+
+# View-only mode (no input forwarding)
+view_only = false
+
+# ── Logging ──────────────────────────────────────────────────
+[logging]
+# Log level: error, warn, info, debug, trace
+level = "info"
+# Log file location (relative to app data dir)
+file = "logs/cloudplay.log"

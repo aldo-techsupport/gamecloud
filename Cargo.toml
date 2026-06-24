@@ -1,0 +1,51 @@
+[package]
+name = "gaming-enjoy"
+version = "0.5.0"
+edition = "2021"
+description = "Gaming Enjoy - LAN Remote Desktop & Game Streaming"
+
+[[bin]]
+name = "ge-host"
+path = "src/host/main.rs"
+
+[[bin]]
+name = "ge-client"
+path = "src/client/main.rs"
+
+[[bin]]
+name = "ge-gui"
+path = "src/gui/main.rs"
+
+[dependencies]
+winapi = { version = "0.3", features = [
+    "winuser", "wingdi", "winsock2", "xinput",
+    "minwindef", "windef", "libloaderapi",
+    "objbase", "combaseapi", "unknwnbase", "guiddef", "ntdef", "winerror",
+    "synchapi", "timeapi", "processthreadsapi", "shellscalingapi", "winbase", "memoryapi",
+    "d3d11", "d3dcommon", "dxgi1_2", "dxgi", "dxgitype", "dxgiformat", "mmsystem"
+] }
+eframe = "0.29"
+egui = "0.29"
+cpal = "0.15"
+rand = "0.8"
+aes-gcm = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+log = "0.4"
+env_logger = "0.11"
+byteorder = "1"
+bytes = "1"
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+openh264 = "0.6"
+dirs-next = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"

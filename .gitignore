@@ -1,0 +1,33 @@
+# Build output
+output/
+target/
+build/
+
+# RustDesk source (cloned by build script)
+src/rustdesk/
+
+# Rust
+*.exe
+*.pdb
+
+# Flutter
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.dart_tool/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs
+logs/
+*.log
